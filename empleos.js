@@ -3889,18 +3889,18 @@ document.addEventListener("DOMContentLoaded", () => {
         if (!valor || valor === "Sin estudios") {
             // Usamos readOnly para que el valor "N/A" viaje al servidor
             tituloEspecifico.readOnly = true;
-            tituloEspecifico.disabled = false; 
+            tituloEspecifico.disabled = false;
             tituloEspecifico.value = valor === "Sin estudios" ? "N/A" : "";
             tituloEspecifico.style.backgroundColor = "#f5f5f5";
             tituloEspecifico.style.cursor = "not-allowed";
-            tituloEspecifico.required = false; 
+            tituloEspecifico.required = false;
         } else {
             tituloEspecifico.readOnly = false;
             tituloEspecifico.disabled = false;
             if (tituloEspecifico.value === "N/A") tituloEspecifico.value = "";
             tituloEspecifico.style.backgroundColor = "#fff";
             tituloEspecifico.style.cursor = "text";
-            tituloEspecifico.required = true; 
+            tituloEspecifico.required = true;
         }
     };
 
@@ -3919,7 +3919,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 sMunicipio.add(new Option(m.municipio, m.municipio));
             });
         }
-        
+
     });
 
     sMunicipio.addEventListener("change", function () {
@@ -3937,7 +3937,7 @@ document.addEventListener("DOMContentLoaded", () => {
     sParroquia.addEventListener("change", function () {
         const estadoSel = localidadesVnzla.find(item => item.estado === sEstado.value);
         sCiudad.innerHTML = '<option value="" disabled selected>Seleccione Ciudad</option>';
-        
+
         if (estadoSel && estadoSel.ciudades && sEstado.value !== "Distrito Capital") {
             sCiudad.disabled = false;
             estadoSel.ciudades.forEach(c => {
@@ -3963,7 +3963,8 @@ document.addEventListener("DOMContentLoaded", () => {
         const formData = new FormData(formulario);
 
         try {
-            const response = await axios.post('https://appcurriculum-back.onrender.com/postulaciones', formData, {
+            const API_URL = window.API_URL || 'https://appcurriculum-back.onrender.com';
+            const response = await axios.post(`${API_URL}/postulaciones`, formData, {
                 headers: { 'Content-Type': 'multipart/form-data' }
             });
 
